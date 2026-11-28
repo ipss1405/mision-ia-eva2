@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-header" th:content="${_csrf.headerName}">
+    <meta name="csrf-token" th:content="${_csrf.token}">
+    <title>Fortalecimiento de habilidades | Misión IA</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/fortalecimiento.css">
+    <script src="/js/nia-voz.js" defer></script>
+    <script src="/js/perfil-datos.js" defer></script>
+    <script src="/js/fortalecimiento.js" defer></script>
+</head>
+<body class="pagina-fortalecimiento">
+    <main class="perfil-layout fortalecimiento-layout" aria-labelledby="tituloFortalecimiento">
+        <header class="fortalecimiento-cabecera">
+            <div>
+                <a class="enlace-inicio" href="/ruta">← Mi ruta</a>
+                <h1 id="tituloFortalecimiento">Fortalecimiento</h1>
+            </div>
+            <div th:replace="~{sesion :: cierre(true)}"></div>
+        </header>
+
+        <p id="fortalecimientoEstado" role="status">Cargando la práctica…</p>
+        <button type="button" class="perfil-voz" id="fortalecimientoReintentar" hidden>Volver a cargar</button>
+
+        <div class="fortalecimiento-consola" id="fortalecimientoContenido" hidden>
+            <section class="fortalecimiento-marcador" aria-labelledby="fortalecimientoHabilidad">
+                <div class="fortalecimiento-enfoque">
+                    <p class="fortalecimiento-etiqueta" id="fortalecimientoDescripcion">Habilidad en práctica</p>
+                    <h2 id="fortalecimientoHabilidad"></h2>
+                </div>
+                <dl class="fortalecimiento-estadisticas">
+                    <div><dt>Indicador inicial</dt><dd id="fortalecimientoPorcentaje"></dd></div>
+                    <div><dt>Nivel</dt><dd id="fortalecimientoNivel"></dd></div>
+                    <div><dt>Puntos de práctica</dt><dd id="fortalecimientoPuntos"></dd></div>
+                </dl>
+                <div class="fortalecimiento-avance">
+                    <p id="fortalecimientoAvanceLabel"></p>
+                    <ol id="fortalecimientoEstaciones" class="fortalecimiento-estaciones" aria-label="Avance de la práctica"></ol>
+                </div>
+            </section>
+
+            <section class="fortalecimiento-juego" id="fortalecimientoJuego" aria-labelledby="fortalecimientoTituloActividad">
+                <div class="fortalecimiento-pregunta">
+                    <h2 class="fortalecimiento-etiqueta" id="fortalecimientoTituloActividad" tabindex="-1"></h2>
+                    <p id="fortalecimientoConsigna"></p>
+                </div>
+                <aside class="fortalecimiento-nia" aria-labelledby="fortalecimientoNiaTitulo">
+                    <div class="fortalecimiento-nia-cabecera">
+                        <h3 id="fortalecimientoNiaTitulo">NIA</h3>
+                        <button class="perfil-voz" id="fortalecimientoEscuchar" type="button" hidden>
+                            <span aria-hidden="true">🔊&nbsp;</span> Escuchar a NIA
+                        </button>
+                    </div>
+                    <div class="fortalecimiento-nia-guia">
+                        <img src="/img/nia-pensando.png" width="96" height="96" alt="">
+                        <p id="fortalecimientoOrientacion"></p>
+                    </div>
+                </aside>
+                <form class="fortalecimiento-formulario" id="fortalecimientoFormulario">
+                    <fieldset id="fortalecimientoRespuesta">
+                        <legend class="fortalecimiento-etiqueta" id="fortalecimientoTipo"></legend>
+                        <div id="fortalecimientoCampos"></div>
+                    </fieldset>
+                    <button class="btn-primary" type="submit" id="fortalecimientoResponder">Confirmar respuesta</button>
+                </form>
+                <div class="fortalecimiento-retro" id="fortalecimientoRetro" hidden>
+                    <div role="status">
+                        <h3 id="fortalecimientoRetroTitulo"></h3>
+                        <p id="fortalecimientoRetroTexto"></p>
+                    </div>
+                    <button class="btn-primary" id="fortalecimientoSiguiente" type="button">Siguiente actividad →</button>
+                </div>
+            </section>
+
+            <section class="fortalecimiento-final" id="fortalecimientoFinal" aria-labelledby="fortalecimientoResultado" hidden>
+                <span class="fortalecimiento-premio-icono" id="fortalecimientoPremio" aria-hidden="true"></span>
+                <div class="fortalecimiento-final-resumen">
+                    <p class="fortalecimiento-etiqueta">Práctica completada</p>
+                    <h2 id="fortalecimientoResultado" tabindex="-1"></h2>
+                    <p><strong id="fortalecimientoPuntosFinal"></strong> · <span id="fortalecimientoHabilidadFinal"></span></p>
+                    <p class="fortalecimiento-insignia" id="fortalecimientoInsignia" hidden>✦ Insignia de dominio excelente</p>
+                </div>
+                <aside class="fortalecimiento-nia fortalecimiento-nia-final" aria-labelledby="fortalecimientoNiaFinalTitulo">
+                    <img src="/img/nia-pensando.png" width="64" height="64" alt="">
+                    <div>
+                        <h3 id="fortalecimientoNiaFinalTitulo">NIA</h3>
+                        <p id="fortalecimientoMensajeFinal"></p>
+                        <button class="perfil-voz" id="fortalecimientoEscucharFinal" type="button" hidden>
+                            <span aria-hidden="true">🔊&nbsp;</span> Escuchar a NIA
+                        </button>
+                    </div>
+                </aside>
+                <div class="fortalecimiento-acciones">
+                    <a class="btn-primary" href="/ruta">Volver a mi ruta</a>
+                    <button class="perfil-voz" type="button" id="fortalecimientoRepetir">Repetir práctica (opcional)</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="fortalecimiento-splash" id="fortalecimientoSplash" aria-labelledby="fortalecimientoSplashTitulo">
+        <span class="fortalecimiento-premio-icono" id="fortalecimientoSplashIcono" aria-hidden="true"></span>
+        <p class="fortalecimiento-etiqueta">Práctica completada</p>
+        <h2 id="fortalecimientoSplashTitulo"></h2>
+        <p id="fortalecimientoSplashPuntos"></p>
+        <form method="dialog">
+            <button class="btn-primary" type="submit" autofocus>Continuar</button>
+        </form>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Banco de actividades de fortalecimiento | Misión IA</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-fortalecimiento.css}">
+</head>
+<body>
+<main class="admin-layout admin-actividades" aria-labelledby="tituloBancoActividades">
+    <header class="admin-cabecera">
+        <div th:replace="~{sesion :: cierre(true)}"></div>
+        <div>
+            <p class="eyebrow">Misión IA · Administración</p>
+            <h1 id="tituloBancoActividades">Banco de actividades de fortalecimiento</h1>
+            <p>El banco admite hasta cuatro alternativas y cuatro oraciones activas. Cada práctica combina dos de cada tipo.</p>
+        </div>
+        <nav class="admin-acciones" aria-label="Administración">
+            <a class="admin-boton" th:href="@{/admin/desafios}">Banco de desafíos</a>
+            <a class="btn-primary" th:href="@{/admin/fortalecimiento/nueva}">+ Nueva actividad</a>
+        </nav>
+    </header>
+
+    <p th:if="${mensaje}" th:text="${mensaje}" class="admin-aviso" role="status"></p>
+    <p th:if="${error}" th:text="${error}" class="admin-aviso admin-error" role="alert"></p>
+    <nav class="admin-acciones" aria-label="Estado de las actividades">
+        <a class="admin-boton" th:href="@{/admin/fortalecimiento}" th:attr="aria-current=${filtroActivo ? 'page' : null}">Activas</a>
+        <a class="admin-boton" th:href="@{/admin/fortalecimiento(activo=false)}" th:attr="aria-current=${filtroActivo ? null : 'page'}">Archivadas</a>
+    </nav>
+    <form class="admin-panel banco-filtros" method="get" th:action="@{/admin/fortalecimiento}" aria-label="Filtrar actividades">
+        <label class="admin-campo">Enfoque de referencia
+            <select name="habilidad">
+                <option value="">Todas</option>
+                <option th:each="h : ${habilidades}" th:value="${h.name()}" th:text="${h.etiqueta}"
+                        th:selected="${filtroHabilidad == h}"></option>
+            </select>
+        </label>
+        <label class="admin-campo">Nivel sugerido
+            <select name="nivel">
+                <option value="">Todos</option>
+                <option th:each="n : ${niveles}" th:value="${n.name()}" th:text="${n.etiqueta}"
+                        th:selected="${filtroNivel == n}"></option>
+            </select>
+        </label>
+        <label class="admin-campo">Tipo de pregunta
+            <select name="tipo">
+                <option value="">Todos</option>
+                <option th:each="t : ${tipos}" th:value="${t.name()}" th:text="${t.etiqueta}"
+                        th:selected="${filtroTipo == t}"></option>
+            </select>
+        </label>
+        <input type="hidden" name="activo" th:value="${filtroActivo}">
+        <div class="admin-acciones">
+            <button class="admin-boton" type="submit">Filtrar</button>
+            <a class="admin-volver" th:href="@{/admin/fortalecimiento(activo=${filtroActivo})}">Limpiar</a>
+        </div>
+    </form>
+
+    <p th:if="${actividades.isEmpty()}">No hay actividades para estos filtros.</p>
+    <p th:unless="${actividades.isEmpty()}" th:text="|${actividades.size()} actividades|"></p>
+
+    <ul class="banco-actividades-lista" aria-label="Actividades del banco">
+        <li th:each="actividad : ${actividades}" th:data-actividad-id="${actividad.id}" class="admin-panel banco-actividad">
+            <div>
+                <h2 th:text="${actividad.ejercicio.consigna}"></h2>
+                <div class="admin-estados">
+                    <span class="admin-estado" th:text="${actividad.habilidad.etiqueta}"></span>
+                    <span class="admin-estado" th:text="${actividad.nivel.etiqueta}"></span>
+                    <span class="admin-estado" th:text="${actividad.tipo.etiqueta}"></span>
+                    <span class="admin-estado" th:classappend="${actividad.activo} ? 'admin-activo' : ''"
+                          th:text="${actividad.activo} ? 'Activa' : 'Archivada'"></span>
+                </div>
+            </div>
+            <div class="admin-acciones">
+                <a class="admin-boton" th:href="@{/admin/fortalecimiento/{id}(id=${actividad.id})}">Vista previa</a>
+                <a class="admin-boton" th:href="@{/admin/fortalecimiento/{id}/editar(id=${actividad.id})}">Editar</a>
+                <form method="post" th:action="@{/admin/fortalecimiento/{id}/estado(id=${actividad.id})}">
+                    <button class="admin-boton" type="submit" name="activo" th:value="${!actividad.activo}"
+                            th:text="${actividad.activo} ? 'Archivar' : 'Activar'"></button>
+                </form>
+            </div>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

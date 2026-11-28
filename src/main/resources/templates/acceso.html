@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${registro != null ? 'Crear cuenta | Misión IA' : 'Iniciar sesión | Misión IA'}">Misión IA</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/acceso.css">
+    <script src="/js/acceso.js" defer></script>
+</head>
+<body class="acceso">
+    <main class="acceso-layout">
+        <section class="acceso-panel" aria-labelledby="accesoTitulo">
+            <a href="/" class="enlace-inicio">← Inicio</a>
+            <p class="acceso-distintivo" th:if="${registro == null}">ACCESO A LA MISIÓN</p>
+            <h1 id="accesoTitulo" th:text="${registro != null ? 'Crea tu cuenta' : '¡Tu aventura comienza aquí!'}">¡Tu aventura comienza aquí!</h1>
+            <p class="acceso-lead" th:text="${registro != null ? 'Regístrate para iniciar tu diagnóstico y consultar tus resultados.' : 'NIA y sus guardianes te esperan para una nueva misión.'}"></p>
+
+            <div th:if="${registro == null}">
+                <p class="acceso-aviso" role="status" th:if="${param.registrado != null}">Cuenta creada. Ya puedes iniciar sesión.</p>
+                <p class="acceso-aviso" role="status" th:if="${param.sesion != null}">Tu sesión ya no está activa. Vuelve a iniciar sesión.</p>
+                <p class="acceso-error" role="alert" th:if="${param.error != null}">El correo o la contraseña son incorrectos.</p>
+                <form th:action="@{/login}" method="post" class="acceso-form">
+                    <label for="loginCorreo">Correo electrónico</label>
+                    <input id="loginCorreo" name="correo" type="email" autocomplete="username" required maxlength="254">
+                    <label for="loginClave">Contraseña</label>
+                    <div class="acceso-clave">
+                        <input id="loginClave" name="password" type="password" autocomplete="current-password" required maxlength="72">
+                        <button type="button" data-mostrar-clave="loginClave" aria-controls="loginClave" aria-pressed="false" hidden>Mostrar</button>
+                    </div>
+                    <button class="btn-primary" type="submit">Iniciar aventura</button>
+                </form>
+                <p class="acceso-alternativa"><a class="acceso-secundario" th:href="@{/registro}">Crear cuenta</a></p>
+            </div>
+
+            <div th:if="${registro != null}">
+                <form th:action="@{/registro}" th:object="${registro}" method="post" class="acceso-form">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" th:field="*{nombre}" autocomplete="name" required maxlength="120" aria-describedby="errorNombre">
+                    <small class="acceso-error" id="errorNombre" th:errors="*{nombre}"></small>
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" th:field="*{correo}" autocomplete="email" required maxlength="254" aria-describedby="errorCorreo">
+                    <small class="acceso-error" id="errorCorreo" th:errors="*{correo}"></small>
+                    <label for="clave">Contraseña</label>
+                    <div class="acceso-clave">
+                        <input id="clave" name="clave" type="password" autocomplete="new-password" required minlength="8" maxlength="72" aria-describedby="ayudaClave errorClave">
+                        <button type="button" data-mostrar-clave="clave" aria-controls="clave" aria-pressed="false" hidden>Mostrar</button>
+                    </div>
+                    <small id="ayudaClave">Usa al menos 8 caracteres.</small>
+                    <small class="acceso-error" id="errorClave" th:errors="*{clave}"></small>
+                    <label for="confirmacion">Confirmación de contraseña</label>
+                    <input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" required minlength="8" maxlength="72" aria-describedby="errorConfirmacion">
+                    <small class="acceso-error" id="errorConfirmacion" th:errors="*{confirmacion}"></small>
+                    <button class="btn-primary" type="submit">Crear cuenta</button>
+                </form>
+                <p class="acceso-alternativa"><a th:href="@{/login}">Iniciar sesión</a></p>
+            </div>
+        </section>
+        <div class="acceso-elenco">
+            <img class="acceso-nia" src="/img/nia.png" alt="NIA">
+            <div class="acceso-guardian acceso-pixel">
+                <button class="acceso-personaje" type="button" aria-label="Pixel"
+                        aria-expanded="false" aria-controls="mensaje-pixel">
+                    <img src="/img/pixel.webp" alt="">
+                </button>
+                <p class="acceso-mensaje" id="mensaje-pixel">¡Vamos a descubrir cosas nuevas!</p>
+            </div>
+            <div class="acceso-guardian acceso-lumi">
+                <button class="acceso-personaje" type="button" aria-label="Lumi"
+                        aria-expanded="false" aria-controls="mensaje-lumi">
+                    <img src="/img/lumi.webp" alt="">
+                </button>
+                <p class="acceso-mensaje" id="mensaje-lumi">¡Observa, analiza y aprende!</p>
+            </div>
+            <div class="acceso-guardian acceso-chispa">
+                <button class="acceso-personaje" type="button" aria-label="Chispa"
+                        aria-expanded="false" aria-controls="mensaje-chispa">
+                    <img src="/img/chispa.webp" alt="">
+                </button>
+                <p class="acceso-mensaje" id="mensaje-chispa">¡Prepárate para ganar!</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

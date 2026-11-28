@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perfil inicial | Misión IA</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/nia-voz.js" defer></script>
+    <script src="/js/perfil-datos.js" defer></script>
+    <script src="/js/perfil.js" defer></script>
+</head>
+<body>
+    <main class="perfil-layout" aria-labelledby="tituloPerfil">
+        <header class="perfil-cabecera">
+            <div class="cabecera-navegacion">
+                <a class="enlace-inicio" href="/">← Inicio</a>
+                <div th:replace="~{sesion :: cierre(true)}"></div>
+                <p class="eyebrow">Misión IA · Diagnóstico</p>
+            </div>
+            <h1 id="tituloPerfil">Tu perfil inicial</h1>
+            <p>Este perfil resume las evidencias observadas durante tu diagnóstico.</p>
+        </header>
+
+        <section class="perfil-panel perfil-sin-resultados" id="perfilSinResultados" aria-labelledby="tituloSinResultados">
+            <h2 id="tituloSinResultados">Aún no tenemos resultados suficientes para construir tu perfil.</h2>
+            <p>Completa el diagnóstico para ver tus indicadores iniciales.</p>
+            <a class="btn-primary" href="/diagnostico">Realizar diagnóstico</a>
+        </section>
+
+        <div class="perfil-contenido" id="perfilResultados" hidden>
+            <section class="perfil-panel" aria-labelledby="tituloHabilidades">
+                <h2 id="tituloHabilidades">Indicadores iniciales de habilidades</h2>
+                <p class="perfil-aclaracion">Los indicadores representan tu desempeño en esta misión y sirven para orientar tu ruta de fortalecimiento.</p>
+                <ul class="perfil-habilidades" id="perfilHabilidades">
+                    <li class="perfil-coleccion" id="perfilColeccion" aria-labelledby="tituloPerfilGuardianes" hidden>
+                        <h3 id="tituloPerfilGuardianes">Mis guardianes</h3>
+                        <p class="perfil-guardianes-intro">Te animan en las misiones y representan tus logros. Elige uno.</p>
+                        <div>
+                            <ul class="perfil-guardianes" id="perfilGuardianes"></ul>
+                            <p class="perfil-guardian-detalle" id="perfilGuardianDetalle" role="status" aria-atomic="true"></p>
+                        </div>
+                    </li>
+                </ul>
+                <a class="btn-primary perfil-ruta" href="/ruta">Ver mi ruta personalizada →</a>
+            </section>
+
+            <div class="perfil-lateral">
+                <section class="perfil-panel perfil-nia" aria-labelledby="tituloNiaPerfil">
+                    <div>
+                        <h2 id="tituloNiaPerfil">Lectura de NIA</h2>
+                        <p id="perfilFortaleza"></p>
+                        <p id="perfilPrioridad"></p>
+                        <button class="perfil-voz" id="perfilEscucharNia" type="button" hidden>
+                            Escuchar análisis de NIA
+                        </button>
+                    </div>
+                    <img src="/img/nia.png" alt="NIA, asistente virtual de Misión IA">
+                </section>
+
+                <section class="perfil-panel perfil-marcador" aria-labelledby="tituloMarcadorPerfil">
+                    <div class="perfil-marcador-cabecera">
+                        <h2 id="tituloMarcadorPerfil">Marcador del juego</h2>
+                        <div class="perfil-trofeo" id="perfilTrofeo" hidden>
+                            <span aria-hidden="true">🏅</span>
+                            <span id="perfilTrofeoNombre"></span>
+                            <strong id="perfilTrofeoPorcentaje"></strong>
+                        </div>
+                    </div>
+                    <dl>
+                        <div><dt>Respuestas correctas</dt><dd id="perfilAciertos"></dd></div>
+                        <div><dt>Puntos de juego</dt><dd id="perfilPuntaje"></dd></div>
+                        <div><dt>Mejor racha</dt><dd id="perfilRacha"></dd></div>
+                    </dl>
+                    <a class="perfil-revisar" href="/diagnostico?revisar=1">← Revisar mis respuestas</a>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Misión IA</title>
+
+    <link rel="stylesheet"
+          href="/css/app.css">
+    <script>
+        window.addEventListener("pagehide", evento => {
+            if (evento.persisted) {
+                document.querySelector(".inicio-cabecera").style.visibility = "hidden";
+            }
+        });
+        window.addEventListener("pageshow", evento => {
+            if (evento.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
+</head>
+
+<body class="paginainicio">
+
+    <header class="inicio-cabecera cabecera-navegacion">
+        <a class="enlace-inicio" href="/login" th:unless="${autenticado}">Iniciar sesión</a>
+        <a class="hero-panel-docente" href="/admin/desafios" th:if="${docente}">Panel docente</a>
+        <th:block th:if="${autenticado}">
+            <div th:replace="~{sesion :: cierre(false)}"></div>
+        </th:block>
+    </header>
+
+    <main class="hero portada-aventura">
+        <section class="hero-content" aria-labelledby="titulo-portada">
+            <p class="eyebrow">Misión IA</p>
+            <p class="portada-subtitulo">Laboratorio de habilidades para el uso crítico de la inteligencia artificial</p>
+            <h1 id="titulo-portada">¡Atrévete a pensar por ti!</h1>
+            <p class="hero-text">La inteligencia artificial puede ayudarte a aprender, pero tu criterio es fundamental para evaluar sus respuestas y tomar decisiones responsables</p>
+
+            <p class="portada-presentacion"><strong>Hola, soy NIA.</strong> Te acompañaré a explorar cómo analizas información, evalúas respuestas de IA y tomas decisiones. Al finalizar, conocerás las habilidades que puedes fortalecer</p>
+
+            <div class="portada-acciones">
+                <a href="/diagnostico" class="btn-primary">Comenzar diagnóstico</a>
+                <button type="button" class="hero-voz" id="escucharPresentacionNia" hidden>
+                    <span aria-hidden="true">♪</span> Escuchar presentación
+                </button>
+            </div>
+
+            <ul class="portada-pasos" aria-label="Etapas del laboratorio">
+                <li>Observa</li>
+                <li>Analiza</li>
+                <li>Fortalece</li>
+            </ul>
+        </section>
+
+        <section class="portada-elenco" aria-labelledby="titulo-guardianes">
+            <div class="portada-nia">
+                <img src="/img/nia.png" alt="NIA, asistente virtual de Misión IA">
+            </div>
+
+            <h2 id="titulo-guardianes">Guardianes del Conocimiento</h2>
+            <ul class="portada-guardianes">
+                <li class="guardian-pixel">
+                    <img src="/img/pixel.webp" alt="Gatito tecnológico cyan">
+                    <strong>Pixel</strong>
+                    <span>Curioso</span>
+                </li>
+                <li class="guardian-lumi">
+                    <img src="/img/lumi.webp" alt="Gatita tecnológica violeta">
+                    <strong>Lumi</strong>
+                    <span>Observadora</span>
+                </li>
+                <li class="guardian-chispa">
+                    <img src="/img/chispa.webp" alt="Gatito tecnológico dorado">
+                    <strong>Chispa</strong>
+                    <span>Alegre</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="/js/nia-voz.js"></script>
+    <script>
+        if ("speechSynthesis" in window) {
+            const botonPresentacion = document.getElementById("escucharPresentacionNia");
+            botonPresentacion.addEventListener("click", () => {
+                hablarNia(document.querySelector(".portada-presentacion").textContent.trim());
+            });
+            botonPresentacion.hidden = false;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-header" th:content="${_csrf.headerName}">
+    <meta name="csrf-token" th:content="${_csrf.token}">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnóstico | Misión IA</title>
+
+    <link rel="stylesheet"
+          href="/css/app.css">
+</head>
+
+<body>
+
+    <main class="diagnostico-layout">
+
+        <div class="diagnostico-velo" aria-hidden="true"></div>
+
+        <header class="diagnostico-cabecera">
+            <div class="cabecera-navegacion">
+                <h1>Misión IA · Diagnóstico</h1>
+                <a class="enlace-inicio" href="/">← Inicio</a>
+                <div th:replace="~{sesion :: cierre(true)}"></div>
+            </div>
+            <section class="diagnostico-progreso" aria-labelledby="tituloRutaAventura">
+                <div class="diagnostico-avance">
+                    <h2 id="tituloRutaAventura">Ruta de aventura</h2>
+                    <div class="diagnostico-metricas" aria-label="Marcador" role="group" aria-live="polite" aria-atomic="true">
+                        <span>Puntaje <strong id="puntajeDiagnostico">0</strong><span id="maximoDiagnostico"></span></span>
+                        <span>Racha <strong id="rachaDiagnostico">x0</strong></span>
+                    </div>
+                    <div class="diagnostico-avance-estado" role="status" aria-atomic="true">
+                        <span id="avanceMisiones">0 respondidas</span>
+                        <strong id="porcentajeDiagnostico">0 %</strong>
+                    </div>
+                </div>
+                <progress id="barraDiagnostico" max="1" value="0" aria-label="Avance de misiones"></progress>
+                <div id="progresoDiagnostico" class="mision-progreso" role="group" aria-label="Revisar una misión respondida"></div>
+            </section>
+        </header>
+
+        <section class="mision-panel" aria-labelledby="tituloMision">
+            <div class="mision-card">
+                <div class="mision-introduccion">
+                    <p id="tituloMision" role="status">Cargando misiones…</p>
+                    <div class="mision-acompanamiento" hidden>
+                        <aside class="mision-nia" aria-label="Asistente de Misión IA">
+                            <div class="nia-recuadro">
+                                <div class="mision-nia-texto">
+                                    <div class="nia-message"></div>
+                                    <button type="button" id="btnEscucharNia" class="btn-voz-nia">
+                                        <span aria-hidden="true">🔊</span> Escuchar a NIA
+                                    </button>
+                                </div>
+                                <div class="nia-personaje">
+                                    <img src="/img/nia.png" alt="NIA, asistente virtual de Misión IA">
+                                </div>
+                            </div>
+                        </aside>
+                        <button type="button" class="guardian-diagnostico" data-guardian="pixel"
+                                aria-expanded="false" aria-controls="mensajeGuardianDiagnostico">
+                            <img src="/img/pixel.webp" alt="" width="58" height="58">
+                            <span>Pixel</span>
+                        </button>
+
+                        <button type="button" class="guardian-diagnostico" data-guardian="lumi"
+                                aria-expanded="false" aria-controls="mensajeGuardianDiagnostico">
+                            <img src="/img/lumi.webp" alt="" width="58" height="58">
+                            <span>Lumi</span>
+                        </button>
+                        <button type="button" class="guardian-diagnostico" data-guardian="chispa"
+                                aria-expanded="false" aria-controls="mensajeGuardianDiagnostico">
+                            <img src="/img/chispa.webp" alt="" width="60" height="60">
+                            <span>Chispa</span>
+                        </button>
+
+                        <p id="mensajeGuardianDiagnostico" class="guardian-mensaje" role="status" hidden></p>
+                    </div>
+                </div>
+
+                <div class="mision-contenido"></div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT DE NIA -->
+    <script src="/js/nia-estados.js"></script>
+    <script src="/js/nia-voz.js"></script>
+
+    <!-- JAVASCRIPT DEL DIAGNÓSTICO -->
+    <script src="/js/perfil-datos.js"></script>
+    <script src="/js/diagnostico.js"></script>
+
+</body>
+
+</html>
